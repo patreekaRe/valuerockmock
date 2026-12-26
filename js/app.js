@@ -20,19 +20,10 @@
     ['Capital Markets', 'More than $20B in structured financing, backed by a strong balance sheet and a 100% capital mindset.'],
     ['Re/Development', 'Entitlements, the ability to re-imagine properties, and identifying the best use for each asset to reduce risk.'],
   ];
-  const SECTORS = [
-    ['Mixed-Use', '<path d="M2 21h20M4 21V10l5-2v13M9 21V4l7 3v14M16 21v-9l4 2v7"/><path d="M12 9v.01M12 13v.01M12 17v.01"/>'],
-    ['Retail', '<path d="M4 9l1.5-5h13L20 9M5 12v8h14v-8M10 20v-5h4v5"/><path d="M4 9a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0A2.67 2.67 0 0 0 20 9"/>'],
-    ['Medical', '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/>'],
-    ['Multi-Family', '<path d="M4 21h16M6 21V3h12v18M11 21v-3h2v3"/><path d="M10 7v.01M14 7v.01M10 11v.01M14 11v.01M10 15v.01M14 15v.01"/>'],
-    ['Industrial', '<path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/>'],
-    ['Tech Office', '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16v4"/>'],
-    ['Hospitality', '<path d="M3 19V6M3 15h18M21 19v-6a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/>'],
-    ['Build-to-Suit', '<path d="M4 21h6M7 21V4M7 4l13 3M7 4 3.5 7M7 8.5l5-3.3M17 6.300V12"/><rect x="15" y="12" width="4" height="3.5"/>'],
-    ['Senior Living', '<path d="M4 20V10.500L12 4l8 6.500V20z"/><path d="M12 17s-3-1.900-3-4a1.700 1.700 0 0 1 3-1.100A1.700 1.700 0 0 1 15 13c0 2.100-3 4-3 4z"/>'],
-    ['Master Land Plan', '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>'],
-  ].map(([n, d]) => [n, d.replace(/(\.\d)00\b/g, '$1')]);
-  const sectorHTML = SECTORS.map(([n, d]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${n}</span></li>`).join('');
+  // ValueRock's own sector icons, cropped from their graphic (assets/img/property2.png): [name, x, y] of a 124px cell
+  const SECTORS = [['Mixed-Use', 76, 8.5], ['Medical', 363.5, 8.5], ['Retail', 666.5, 8.5], ['Industrial', 950, 8.5], ['Multi-Family', 1268.5, 8.5],
+    ['Tech Office', 76, 387], ['Hospitality', 363, 387], ['Build-to-Suit', 666.5, 387], ['Senior Living', 950.5, 387], ['Master Land Plan', 1263.5, 387]];
+  const sectorHTML = SECTORS.map(([n, x, y]) => `<li><i class="amen__ic" style="--x:${x};--y:${y}" aria-hidden="true"></i><span>${n}</span></li>`).join('');
   const CYCLES = [
     ['2001', 'Dot-com downturn', 'Thriving in the aftermath', 'Insights, discipline, focus, in-depth market research, and critical investment timing allowed the company to thrive in the aftermath of the 2001 economic downturn.'],
     ['2008', 'Great Recession', 'Selling before the storm', 'ValueRock disposed of many of its assets before the 2008 Great Recession — then took advantage of market opportunities to excel in the years that followed.'],
