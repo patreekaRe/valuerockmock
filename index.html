@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValueRock Realty — Real Estate Investment &amp; Operations</title>
+<meta name="description" content="ValueRock is one of the nation's leading real estate investment and operating companies. 30+ years, $30B+ in transactions, 50+ properties across 16 states.">
+<meta name="theme-color" content="#f5f3ee">
+<script>
+(function(){try{var t=localStorage.getItem('vr-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Logo: ValueRock's own mark, redrawn as an inline symbol so it adapts to light/dark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="vr-logo" viewBox="0 0 325.423 118.124">
+    <g transform="matrix(1.33333 0 0 -1.33333 -365.469 467.22)">
+      <path class="lg-slate" d="M345.114 302.055l4.939 6.21 3.324.4 2.615 1.651 5.499 2.985 3.3 5.594s.658 0 2.64.747c1.979.746 3.079.746 5.058 3.171 1.98 2.425 3.52 6.527 3.52 6.527l2.42 1.119 1.979 4.849 5.939 3.917 5.719 11.19 8.797-.186 2.641-2.425 3.96-.373 6.157-2.797 6.82-8.953.441-4.29 2.42-.932 2.637.932 7.48-4.662 2.638-8.393 7.039-4.662 2.861-6.154s-.508-1.226.373-2.16c.878-.932.826-3.718.826-3.718z"/>
+      <path class="lg-snow" d="M400.643 303.79h15.619l-3.081 3.73 4.84-1.866 13.418-1.677-8.359 4.849-11.219 9.698-10.997 2.424-4.398-6.341 4.618-2.797z"/>
+      <path class="lg-snow" d="M394.266 348.363l5.498.187 2.642-2.052 9.018-2.798 6.819-7.833v-4.476l2.856-2.797-7.697 4.103-5.058 5.035.22-5.595 14.075-9.138 5.94-9.886-8.137 7.833-14.738 9.513-2.42 7.646-6.379 3.916v3.917z"/>
+      <g class="lg-red">
+        <path d="M276.146 284.67h-2.044v4.741h11.772v-4.741h-2.739l4.741-12.833 4.701 12.833h-2.698v4.741h11.281v-4.741h-2.125l-8.298-22.275h-6.253z"/>
+        <path d="M313.382 274.574l-2.902 8.217-2.534-8.217zm-15.899-7.438h2.084l8.011 22.275h6.294l8.87-22.275h2.125v-4.742h-11.28v4.742h2.533l-1.021 2.697h-8.665l-.9-2.697h2.576v-4.742h-10.627z"/>
+        <path d="M326.627 267.136h3.024v17.534h-2.942v4.741h12.752v-4.741h-2.943v-17.125h7.071v4.169h5.15v-9.319h-22.112z"/>
+        <path d="M352.052 284.67h-2.943v4.741h12.753v-4.741h-2.943v-11.73c0-2.616.817-5.314 5.191-5.314 4.373 0 5.395 2.698 5.395 5.682v11.362h-2.943v4.741h12.507v-4.741h-2.943v-11.362c0-6.95-3.433-11.486-11.975-11.486-8.298 0-12.099 4.292-12.099 11.118z"/>
+        <path d="M381.196 267.136h3.025v17.534h-3.025v4.741h21.582v-8.705h-5.151v3.556h-6.58v-5.682h7.725v-5.149h-7.725v-5.886h6.825v3.965h5.151v-9.115h-21.827z"/>
+      </g>
+      <g class="lg-slate">
+        <path d="M421.336 277.68c2.494 0 3.434 1.554 3.434 3.148 0 2.493-1.145 3.433-3.434 3.433h-3.556v-6.581zm-13.365-10.545h2.943v17.534h-2.943v4.741H421.5c7.479 0 10.136-3.35 10.136-7.683 0-4.047-2.289-6.213-4.782-7.399 1.063-.572 1.839-1.634 2.535-3.555.571-1.594.817-3.066 3.473-3.066h.328l-1.186-5.558a11.278 11.278 0 00-1.594-.122c-5.15 0-6.458 3.718-7.48 6.457-1.185 3.719-1.594 4.047-3.883 4.047h-1.267v-5.396h2.944v-4.741h-12.753z"/>
+        <path d="M454.731 276.005c0 5.886-2.33 8.298-6.173 8.298-3.964 0-6.294-2.575-6.294-8.379 0-5.886 2.371-8.421 6.213-8.421s6.254 2.535 6.254 8.502m-19.702-.04c0 8.378 4.741 14.019 13.57 14.019 8.338 0 13.366-5.028 13.366-13.693 0-8.378-4.741-14.469-13.61-14.469-8.788 0-13.326 5.968-13.326 14.143"/>
+        <path d="M489.475 270.12c-.776-4.7-4.291-8.297-11.484-8.297-9.483 0-13.449 6.213-13.449 14.306 0 8.705 4.701 13.856 13.489 13.856 7.03 0 11.118-3.269 11.118-8.094 0-.244-.041-.449-.041-.694l-6.744-1.512v.572c0 2.535-1.104 4.047-4.496 4.047-4.702 0-6.09-2.74-6.09-8.135 0-5.966 1.839-8.665 6.049-8.665 2.657 0 5.354 1.144 5.395 4.374z"/>
+        <path d="M491.848 267.136h2.942v17.534h-2.942v4.741h12.344v-4.741h-2.534v-5.353h1.92l4.865 5.353h-2.167v4.741h11.69v-4.741h-2.249l-6.784-7.561 6.457-9.973h2.78v-4.741h-7.847v.04l-.123-.04-6.662 10.75h-1.88v-6.009h2.942v-4.741h-12.752z"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
+
+<a class="skip" href="#firm">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="nav__logo" href="#top" aria-label="ValueRock — home"><svg><use href="#vr-logo"/></svg></a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#firm">Firm</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#development">Re/Development</a>
+      <a href="#news">News</a>
+      <a href="#community">Community</a>
+      <a href="#tenants">Tenants</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__tools">
+      <button class="iconbtn iconbtn--search" id="openSearch" type="button" aria-label="Search properties and pages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="kbd">Ctrl K</span>
+      </button>
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Switch between light and dark theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z"/></svg>
+      </button>
+      <a class="btn btn--sm nav__cta" href="#contact">Get in touch</a>
+      <button class="iconbtn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ───────────── HERO ───────────── -->
+<section data-page="home" class="hero" aria-label="Introduction">
+  <div class="hero__bg" id="heroBg" style="background-image:url('assets/img/hero.jpg')"></div>
+  <svg class="hero__topo topo" data-topo='{"cx":0.82,"cy":0.3,"rings":22,"step":26,"seed":7}' aria-hidden="true"></svg>
+  <div class="hero__shade"></div>
+  <div class="wrap hero__in">
+    <p class="eyebrow eyebrow--light"><span class="tick"></span>Real estate investment &amp; operations · Est. 30+ years</p>
+    <h1 class="hero__title">World-class investment management and <em>visionary</em> leadership.</h1>
+    <p class="hero__lede">ValueRock is one of the nation's leading real estate investment and operating companies — creating long-term value for investors, assets, and communities.</p>
+    <div class="hero__cta">
+      <a class="btn btn--light" href="#portfolio">Explore the portfolio <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost-light" href="#firm">About the firm</a>
+    </div>
+  </div>
+  <aside class="titleblock" aria-hidden="true">
+    <div><span>Firm</span><b>ValueRock Realty</b></div>
+    <div><span>HQ</span><b>Irvine, California</b></div>
+    <div><span>Coord.</span><b>33.68° N · 117.85° W</b></div>
+    <div><span>Sheet</span><b>A-00 · Overview</b></div>
+  </aside>
+</section>
+
+<!-- ───────────── FIGURES ───────────── -->
+<section data-page="home" class="figures" aria-label="Key figures">
+  <div class="wrap figures__grid">
+    <div class="fig reveal"><span class="fig__n" data-count="30" data-prefix="$" data-suffix="B+">$30B+</span><span class="fig__dim"></span><span class="fig__l">Completed transactions</span></div>
+    <div class="fig reveal"><span class="fig__n" data-count="20" data-prefix="$" data-suffix="B+">$20B+</span><span class="fig__dim"></span><span class="fig__l">Structured financing</span></div>
+    <div class="fig reveal"><span class="fig__n" data-count="50" data-suffix="M+">50M+</span><span class="fig__dim"></span><span class="fig__l">Square feet, mixed-use</span></div>
+    <div class="fig reveal"><span class="fig__n" data-count="2000" data-suffix="+">2,000+</span><span class="fig__dim"></span><span class="fig__l">Transactions</span></div>
+    <div class="fig reveal"><span class="fig__n" data-count="30" data-suffix="+">30+</span><span class="fig__dim"></span><span class="fig__l">Years in operation</span></div>
+  </div>
+</section>
+
+<!-- ───────────── HOME: WHERE NEXT ───────────── -->
+<section data-page="home" class="sec home" aria-label="Where to next">
+  <div class="wrap">
+    <div class="doors">
+      <a class="door reveal" href="#firm"><span class="mono dim">Investors &amp; partners</span><h3>The firm</h3><p>Thirty-plus years, six integrated disciplines, and a record of outperforming through every market cycle.</p><span class="door__go">About ValueRock <i aria-hidden="true">→</i></span></a>
+      <a class="door reveal" href="#portfolio"><span class="mono dim">Brokers &amp; retailers</span><h3>Portfolio &amp; leasing</h3><p>Every listed property — with photos, site facts, highlights, and a leasing brochure.</p><span class="door__go">Explore properties <i aria-hidden="true">→</i></span></a>
+      <a class="door reveal" href="#tenants"><span class="mono dim">Tenants</span><h3>Tenant support</h3><p>Reach your property manager, find marketing resources, or contact our Irvine office.</p><span class="door__go">Get support <i aria-hidden="true">→</i></span></a>
+    </div>
+    <div class="hrow reveal"><h2>Featured properties</h2><a class="link" href="#portfolio">View all <span id="homeCount"></span> →</a></div>
+    <div class="pgrid pgrid--3" id="homeProps"></div>
+    <div class="hrow reveal"><h2>Latest news</h2><a class="link" href="#news">All news →</a></div>
+    <div class="hnews" id="homeNews"></div>
+  </div>
+</section>
+
+<!-- ───────────── FIRM ───────────── -->
+<section data-page="firm" class="pg-first sec" id="firm">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sheet">A-01 <i></i> The Firm</span>
+      <h2>A visionary and disciplined approach to long-term value.</h2>
+    </header>
+    <div class="firm">
+      <div class="firm__copy reveal">
+        <p class="lede">We bring a strong, innovative entrepreneurial mindset to generate a positive impact and long-term value for our investors, assets, and communities.</p>
+        <p>In operation for over 30 years, ValueRock brings a track record of over $30B in transactions across investment management, asset management, financing, development, leasing, and operations. With a unique set of skills and a strong balance sheet, the company has consistently excelled through the ups and downs of the market cycles of the past three decades.</p>
+        <p>Each member of the leadership team has, on average, more than 25 years of operating and investing experience in commercial real estate — developing actionable strategies that generate the highest potential returns while minimizing risk.</p>
+        <ul class="trio">
+          <li><b>Capability nexus</b><span>A full suite of investment, development, and operating capabilities.</span></li>
+          <li><b>Proven leadership</b><span>Averaging 25+ years of industry experience.</span></li>
+          <li><b>100% capital mindset</b><span>We steward every asset as if it were our own money.</span></li>
+        </ul>
+      </div>
+      <figure class="firm__media reveal">
+        <img src="assets/img/leadership.jpg" alt="" loading="lazy">
+        <figcaption class="cap"><span>Fig. 1</span> Culture of vision, innovation, integrity, and expertise.</figcaption>
+      </figure>
+    </div>
+
+    <div class="dna">
+      <h3 class="sub reveal">The company's DNA</h3>
+      <div class="dna__list" id="dna">
+        <details class="dna__item reveal" name="dna" open>
+          <summary><span class="num">01</span><span class="dna__t">Entrepreneurial mindset</span><span class="plus" aria-hidden="true"></span></summary>
+          <p>Maintaining the mindset of a start-up when focusing on cost efficiency, optimization, and resiliency planning.</p>
+        </details>
+        <details class="dna__item reveal" name="dna">
+          <summary><span class="num">02</span><span class="dna__t">Investment management rigor</span><span class="plus" aria-hidden="true"></span></summary>
+          <p>A disciplined approach to optimize each asset and consistently achieve above-market returns.</p>
+        </details>
+        <details class="dna__item reveal" name="dna">
+          <summary><span class="num">03</span><span class="dna__t">Financial orientation</span><span class="plus" aria-hidden="true"></span></summary>
+          <p>Key expertise in property valuations and positioning to unlock optimal returns while acquiring or disposing of an asset.</p>
+        </details>
+        <details class="dna__item reveal" name="dna">
+          <summary><span class="num">04</span><span class="dna__t">Operational expertise</span><span class="plus" aria-hidden="true"></span></summary>
+          <p>A privately held commercial real estate company specialized in mixed-use properties in the Western U.S.</p>
+        </details>
+        <details class="dna__item reveal" name="dna">
+          <summary><span class="num">05</span><span class="dna__t">Re/Development expertise</span><span class="plus" aria-hidden="true"></span></summary>
+          <p>Entitlements, the ability to re-imagine properties, and identifying the best use for each asset to reduce risk.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── CAPABILITIES ───────────── -->
+<section data-page="firm" class="sec sec--alt" id="capabilities">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sheet">A-02 <i></i> Capability Nexus</span>
+      <h2>Six disciplines, one integrated platform.</h2>
+      <p class="lede">ValueRock is actively involved in the growth of its investment and property portfolio, bringing a full suite of investment, development, and operating management capabilities.</p>
+    </header>
+    <div class="nexus reveal">
+      <div class="nexus__viz" id="nexusViz" role="tablist" aria-label="Capabilities"></div>
+      <div class="nexus__panel" id="nexusPanel" role="tabpanel" aria-live="polite"></div>
+    </div>
+    <div class="sectors reveal">
+      <span class="sectors__l">Sectors we build &amp; operate</span>
+      <ul id="sectors"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── TRACK RECORD ───────────── -->
+<section data-page="firm" class="sec" id="record">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sheet">A-03 <i></i> Track Record</span>
+      <h2>A history of outperforming the market — through every cycle.</h2>
+      <p class="lede">Performance driven by insight, discipline, focus, in-depth market research, and critical investment timing.</p>
+    </header>
+    <div class="cycle reveal">
+      <div class="cycle__rail" id="cycleRail" role="tablist" aria-label="Market cycles"></div>
+      <div class="cycle__panel" id="cyclePanel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── PORTFOLIO ───────────── -->
+<section data-page="portfolio" class="pg-first sec sec--alt" id="portfolio">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sheet">A-04 <i></i> Portfolio</span>
+      <h2>A diversified portfolio across sectors and geographies.</h2>
+      <p class="lede">50+ diversified and balanced real estate assets anchoring neighborhoods in many of the nation's most desirable, high-growth, high-income markets.</p>
+    </header>
+
+    <div class="pstats reveal">
+      <div><b data-count="50" data-suffix="+">50+</b><span>Properties</span></div>
+      <div><b data-count="10" data-suffix="M+">10M+</b><span>Square feet</span></div>
+      <div><b data-count="600" data-suffix="+">600+</b><span>Tenants</span></div>
+      <div><b data-count="16">16</b><span>States</span></div>
+    </div>
+
+    <div class="foot reveal">
+      <div class="foot__map">
+        <div class="foot__head"><span class="mono">Footprint</span><span class="mono dim" id="mapHint">Select a state to filter</span></div>
+        <div class="tilemap" id="tilemap" aria-label="States where ValueRock holds property"></div>
+        <div class="legend"><span><i class="lg lg--on"></i>Listed properties</span><span><i class="lg lg--hold"></i>Additional holdings</span></div>
+      </div>
+      <ul class="foot__notes">
+        <li><span class="num">i</span>Leading privately held commercial property owner in Southern California</li>
+        <li><span class="num">ii</span>Largest privately held grocery-anchored retail portfolio in Hawaii</li>
+        <li><span class="num">iii</span>Over 10,000 multi-family units currently under re/development</li>
+        <li><span class="num">iv</span>Medical and office buildings in California &amp; Hawaii</li>
+        <li><span class="num">v</span>Industrial and self-storage properties</li>
+        <li><span class="num">vi</span>Investment positions in property, technology, and bio-tech — as joint-venture partner or investor</li>
+      </ul>
+    </div>
+
+    <div class="explorer" id="explorer">
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="pq" type="search" placeholder="Search by name, city, or tenant" autocomplete="off" aria-label="Search properties">
+        </label>
+        <div class="chips" id="typeChips" role="group" aria-label="Filter by property type"></div>
+        <div class="toolbar__r">
+          <label class="select"><span class="sr">Sort</span>
+            <select id="psort" aria-label="Sort properties">
+              <option value="featured">Featured</option>
+              <option value="size">Largest first</option>
+              <option value="az">A – Z</option>
+            </select>
+          </label>
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" id="viewGrid" aria-pressed="true" aria-label="Grid view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
+            <button type="button" id="viewList" aria-pressed="false" aria-label="Schedule view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="resultbar"><span class="mono" id="pcount"></span><button class="link" id="pclear" type="button" hidden>Clear filters</button></div>
+      <div class="pgrid" id="pgrid"></div>
+      <p class="empty" id="pempty" hidden>No properties match those filters.</p>
+      <div class="center"><button class="btn btn--line" id="pmore" type="button">Show more</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── RE/DEVELOPMENT ───────────── -->
+<section data-page="development" class="pg-first sec" id="development">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sheet">A-05 <i></i> Re/Development</span>
+      <h2>Re-imagining places people want to return to.</h2>
+    </header>
+    <div class="dev">
+      <figure class="dev__media reveal">
+        <div class="compare" id="compare">
+          <img src="assets/img/deer-cove-render.jpg" alt="Rendering of the Deer Cove upper village, Utah" loading="lazy">
+          <div class="compare__top" id="compareTop"><img src="assets/img/deer-cove-sketch.jpg" alt="Concept sketch of Deer Cove, Utah" loading="lazy"></div>
+          <input class="compare__range" id="compareRange" type="range" min="0" max="100" value="38" aria-label="Reveal concept sketch versus rendering">
+          <span class="compare__handle" id="compareHandle" aria-hidden="true"></span>
+          <span class="compare__tag compare__tag--l">Sketch</span><span class="compare__tag compare__tag--r">Rendering</span>
+        </div>
+        <figcaption class="cap"><span>Fig. 2</span> Deer Cove, Utah — from concept sketch to upper-village rendering. Drag to compare.</figcaption>
+      </figure>
+      <div class="dev__copy reveal">
+        <p class="lede">Our seasoned team of commercial real estate professionals brings a unique vision when evaluating and re/developing properties.</p>
+        <p>Our goal is to create a long-lasting, inviting experience for the residents, employees, customers, and visitors of the communities we develop. To create long-term growth, we aim to optimize each property — with the skills and know-how to customize mixed-use developments, luxury residential, multi-family, retail, medical, life science, tech office, industrial, and hospitality projects.</p>
+        <div class="bignum"><b data-count="10000" data-suffix="+">10,000+</b><span>multi-family units currently in development planning</span></div>
+      </div>
+    </div>
+    <blockquote class="vision reveal">
+      <svg class="topo vision__topo" data-topo='{"cx":0.5,"cy":0.5,"rings":16,"step":30,"seed":3}' aria-hidden="true"></svg>
+      <span class="mono">Our vision</span>
+      <p>To bring cutting-edge, multi-disciplinary capabilities to create insightful property uses — and a sense of <em>community</em> — through the optimization and value creation of mixed-use environments.</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ───────────── SPOTLIGHT ───────────── -->
+<section data-page="development" class="spot" id="spotlight" aria-label="Featured redevelopment">
+  <div class="spot__media"><img src="assets/img/p/the-commons-aliso-viejo-1.jpg" alt="The Commons, Aliso Viejo" loading="lazy"></div>
+  <div class="spot__body reveal">
+    <span class="sheet sheet--light">Case study <i></i> Redevelopment</span>
+    <h2>The Commons, Aliso Viejo</h2>
+    <p>When Lowe's left in 2019, the center lost its anchor. ValueRock re-imagined it — a 21-acre mixed-use destination in the heart of South Orange County, now home to Tesla, 99 Ranch Market, Daiso, Philz Coffee, Bowlero, Trader Joe's and more, with a proposed 343-unit residential project to follow.</p>
+    <dl class="spot__facts">
+      <div><dt>GLA</dt><dd>183,722 SF</dd></div>
+      <div><dt>Parking</dt><dd>1,319 spaces</dd></div>
+      <div><dt>Site</dt><dd>21 acres</dd></div>
+      <div><dt>Opened</dt><dd>Dec 2024</dd></div>
+    </dl>
+    <button class="btn btn--light" type="button" data-open-prop="the-commons-aliso-viejo">View property <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+
+<!-- ───────────── NEWS ───────────── -->
+<section data-page="news" class="pg-first sec sec--alt" id="news">
+  <div class="wrap">
+    <header class="sec__head sec__head--row reveal">
+      <div>
+        <span class="sheet">A-06 <i></i> News</span>
+        <h2>Latest from ValueRock.</h2>
+      </div>
+      <div class="chips" id="newsChips" role="group" aria-label="Filter news"></div>
+    </header>
+    <div class="news" id="newsList"></div>
+    <div class="center"><button class="btn btn--line" id="newsMore" type="button">Show more news</button></div>
+  </div>
+</section>
+
+<!-- ───────────── COMMUNITY ───────────── -->
+<section data-page="community" class="pg-first sec" id="community">
+  <div class="wrap">
+    <div class="give">
+      <figure class="give__media reveal"><img src="assets/img/give.jpg" alt="" loading="lazy"></figure>
+      <div class="reveal">
+        <span class="sheet">A-07 <i></i> Philanthropy</span>
+        <h2>A rich legacy of giving back.</h2>
+        <p class="lede">Since inception, ValueRock's team has given to our communities and to those in need — and continues to today.</p>
+        <p class="mono dim">Proudly supporting <span id="orgCount"></span> charities and organizations, including:</p>
+      </div>
+    </div>
+  </div>
+  <div class="marquee reveal" id="marquee" aria-label="Organizations ValueRock supports"></div>
+</section>
+
+<!-- ───────────── CAREERS ───────────── -->
+<section data-page="community" class="sec sec--alt" id="careers">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sheet">A-08 <i></i> Careers</span>
+      <h2>The brightest, most entrepreneurial minds in the business.</h2>
+      <p class="lede">Our goal is to attract, develop, and retain professionals with experience and interest in commercial real estate. Devotion to the work, a growth mindset, and a commitment to excellence are what have made ValueRock successful.</p>
+    </header>
+    <div class="traits">
+      <article class="trait reveal"><span class="num">01</span><h3>Entrepreneurial spirit</h3><p>A can-do attitude and self-starter mindset that doesn't leave a back door open — and makes things happen.</p></article>
+      <article class="trait reveal"><span class="num">02</span><h3>Visionary &amp; creative</h3><p>The ability to look at a situation, think outside the box, and push to discover the optimal solution.</p></article>
+      <article class="trait reveal"><span class="num">03</span><h3>Financially oriented</h3><p>Balanced individuals with a focus on the bottom line, to achieve the best out of each asset.</p></article>
+      <article class="trait reveal"><span class="num">04</span><h3>Intellectually curious</h3><p>Open to continuously learning and growing their capabilities and careers.</p></article>
+    </div>
+    <div class="openings reveal">
+      <span class="status"><i></i>Current openings</span>
+      <p>We do not have open positions at this time. Please check back later — or introduce yourself.</p>
+      <a class="btn btn--line" href="mailto:info@valuerockrealty.com?subject=Careers%20at%20ValueRock">Introduce yourself</a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── TENANTS ───────────── -->
+<section data-page="tenants" class="pg-first sec" id="tenants">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <span class="sheet">A-09 <i></i> Tenants</span>
+      <h2>Serving our tenants and our communities.</h2>
+    </header>
+    <div class="tcards">
+      <article class="tcard reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg>
+        <h3>Need immediate support?</h3>
+        <p>Contact your property manager for the fastest response on maintenance, access, or lease questions.</p>
+        <button class="link" type="button" id="findProperty">Find your property →</button>
+      </article>
+      <article class="tcard reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.400 0 17M12 3.5c-2.5 2.6-2.5 14.400 0 17"/></svg>
+        <h3>Grow your web presence</h3>
+        <p>Resources and social-media guidance for your business — a do-it-yourself section, plus marketing experts you can call.</p>
+        <a class="link" href="https://www.valuerockrealty.com/_files/ugd/b32c20_8b0079f61da54c33843fa3df806b3b03.pdf" target="_blank" rel="noopener">Open the brochure (PDF) ↗</a>
+      </article>
+      <article class="tcard reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+        <h3>Direct requests</h3>
+        <p>For anything that needs ValueRock's attention directly, our Irvine office is glad to help.</p>
+        <a class="link" href="#contact">Contact ValueRock →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── CONTACT ───────────── -->
+<section data-page="contact" class="pg-first sec contact" id="contact">
+  <svg class="topo contact__topo" data-topo='{"cx":0.12,"cy":0.9,"rings":20,"step":28,"seed":11}' aria-hidden="true"></svg>
+  <div class="wrap contact__grid">
+    <div class="reveal">
+      <span class="sheet">A-10 <i></i> Contact</span>
+      <h2>Let's talk.</h2>
+      <p class="lede">For any inquiries, please call or email us.</p>
+      <dl class="cinfo">
+        <div><dt>Office</dt><dd>18301 Von Karman Ave, Suite 850<br>Irvine, CA 92612<br><a class="link" href="https://www.google.com/maps/search/?api=1&query=18301+Von+Karman+Ave+Suite+850+Irvine+CA+92612" target="_blank" rel="noopener">Get directions ↗</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+19492211180">(949) 221-1180</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@valuerockrealty.com">info@valuerockrealty.com</a> <button class="copy" type="button" data-copy="info@valuerockrealty.com" aria-label="Copy email address">Copy</button></dd></div>
+        <div><dt>Follow</dt><dd><a href="https://www.linkedin.com/company/valuerock-realty" target="_blank" rel="noopener">LinkedIn ↗</a></dd></div>
+      </dl>
+    </div>
+    <form class="form reveal" id="contactForm" novalidate>
+      <div class="form__row">
+        <label>Name<input name="name" type="text" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>I'm reaching out about
+        <select name="topic">
+          <option>Leasing</option><option>Investment &amp; acquisitions</option><option>Tenant support</option><option>Careers</option><option>Media</option><option>Something else</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <div class="form__foot">
+        <button class="btn" type="submit">Send message <span aria-hidden="true">→</span></button>
+        <span class="mono dim" id="formNote">Opens in your email app.</span>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <a class="footer__logo" href="#top" aria-label="Back to top"><svg><use href="#vr-logo"/></svg></a>
+    <nav aria-label="Footer">
+      <a href="#top">Home</a><a href="#firm">Firm</a><a href="#capabilities">Capabilities</a><a href="#record">Track record</a><a href="#portfolio">Portfolio</a><a href="#development">Re/Development</a><a href="#news">News</a><a href="#community">Philanthropy</a><a href="#careers">Careers</a><a href="#tenants">Tenants</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="mono dim">© <span id="year"></span> ValueRock Realty · 18301 Von Karman Ave, Suite 850, Irvine, CA 92612 · (949) 221-1180</p>
+    <p class="mono dim">Design concept — a proposed redesign, not the live ValueRock website.</p>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Property detail -->
+<dialog class="sheetdlg" id="propDlg" aria-labelledby="propTitle"></dialog>
+
+<!-- Search palette -->
+<dialog class="cmdk" id="cmdk" aria-label="Search">
+  <div class="cmdk__in">
+    <label class="cmdk__field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="cmdkInput" type="text" placeholder="Search properties, news, and pages…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdkList">
+      <kbd>Esc</kbd>
+    </label>
+    <ul class="cmdk__list" id="cmdkList" role="listbox"></ul>
+  </div>
+</dialog>
+
+<script src="js/properties.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
