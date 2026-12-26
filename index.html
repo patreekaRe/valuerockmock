@@ -116,6 +116,8 @@
       <a class="door reveal" href="#portfolio"><span class="mono dim">Brokers &amp; retailers</span><h3>Portfolio &amp; leasing</h3><p>Every listed property — with photos, site facts, highlights, and a leasing brochure.</p><span class="door__go">Explore properties <i aria-hidden="true">→</i></span></a>
       <a class="door reveal" href="#tenants"><span class="mono dim">Tenants</span><h3>Tenant support</h3><p>Reach your property manager, find marketing resources, or contact our Irvine office.</p><span class="door__go">Get support <i aria-hidden="true">→</i></span></a>
     </div>
+    <div class="hrow reveal"><h2>What we own, build &amp; operate</h2><a class="link" href="#capabilities">Our capabilities →</a></div>
+    <ul class="amen reveal" id="homeSectors"></ul>
     <div class="hrow reveal"><h2>Featured properties</h2><a class="link" href="#portfolio">View all <span id="homeCount"></span> →</a></div>
     <div class="pgrid pgrid--3" id="homeProps"></div>
     <div class="hrow reveal"><h2>Latest news</h2><a class="link" href="#news">All news →</a></div>
@@ -189,7 +191,7 @@
     </div>
     <div class="sectors reveal">
       <span class="sectors__l">Sectors we build &amp; operate</span>
-      <ul id="sectors"></ul>
+      <ul class="amen" id="sectors"></ul>
     </div>
   </div>
 </section>
@@ -438,13 +440,17 @@
 </main>
 
 <footer class="footer">
-  <div class="wrap footer__in">
-    <a class="footer__logo" href="#top" aria-label="Back to top"><svg><use href="#vr-logo"/></svg></a>
-    <nav aria-label="Footer">
-      <a href="#top">Home</a><a href="#firm">Firm</a><a href="#capabilities">Capabilities</a><a href="#record">Track record</a><a href="#portfolio">Portfolio</a><a href="#development">Re/Development</a><a href="#news">News</a><a href="#community">Philanthropy</a><a href="#careers">Careers</a><a href="#tenants">Tenants</a><a href="#contact">Contact</a>
-    </nav>
-    <p class="mono dim">© <span id="year"></span> ValueRock Realty · 18301 Von Karman Ave, Suite 850, Irvine, CA 92612 · (949) 221-1180</p>
-    <p class="mono dim">Design concept — a proposed redesign, not the live ValueRock website.</p>
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo" href="#top" aria-label="ValueRock — home"><svg><use href="#vr-logo"/></svg></a>
+        <p>Real estate investment and operations — creating long-term value for investors, assets, and communities.</p>
+      </div>
+      <nav class="footer__col" aria-label="Company"><span class="mono dim">Company</span><a href="#firm">The firm</a><a href="#capabilities">Capabilities</a><a href="#record">Track record</a><a href="#careers">Careers</a><a href="#community">Philanthropy</a></nav>
+      <nav class="footer__col" aria-label="Properties"><span class="mono dim">Properties</span><a href="#portfolio">Portfolio</a><a href="#development">Re/Development</a><a href="#news">News</a><a href="#tenants">Tenants</a></nav>
+      <div class="footer__col footer__col--contact"><span class="mono dim">Contact</span><span>18301 Von Karman Ave, Suite 850<br>Irvine, CA 92612</span><a href="tel:+19492211180">(949) 221-1180</a><a href="mailto:info@valuerockrealty.com">info@valuerockrealty.com</a><a href="https://www.linkedin.com/company/valuerock-realty" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    </div>
+    <div class="footer__base"><span>© <span id="year"></span> ValueRock Realty</span><span>Design concept — a proposed redesign, not the live ValueRock website.</span></div>
   </div>
 </footer>
 
