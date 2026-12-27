@@ -81,9 +81,9 @@
   <svg class="hero__topo topo" data-topo='{"cx":0.82,"cy":0.3,"rings":22,"step":26,"seed":7}' aria-hidden="true"></svg>
   <div class="hero__shade"></div>
   <div class="wrap hero__in">
-    <p class="eyebrow eyebrow--light"><span class="tick"></span>Real estate investment &amp; operations · Est. 30+ years</p>
+    <p class="eyebrow eyebrow--light"><span class="tick"></span>Real estate investment &amp; operations</p>
     <h1 class="hero__title">World-class investment management and <em>visionary</em> leadership.</h1>
-    <p class="hero__lede">ValueRock is one of the nation's leading real estate investment and operating companies — creating long-term value for investors, assets, and communities.</p>
+    <p class="hero__lede">Thirty-plus years of creating long-term value for investors, assets, and communities.</p>
     <div class="hero__cta">
       <a class="btn btn--light" href="#portfolio">Explore the portfolio <span aria-hidden="true">→</span></a>
       <a class="btn btn--ghost-light" href="#firm">About the firm</a>
@@ -116,7 +116,7 @@
       <a class="door reveal" href="#portfolio"><span class="mono dim">Brokers &amp; retailers</span><h3>Portfolio &amp; leasing</h3><p>Every listed property — with photos, site facts, highlights, and a leasing brochure.</p><span class="door__go">Explore properties <i aria-hidden="true">→</i></span></a>
       <a class="door reveal" href="#tenants"><span class="mono dim">Tenants</span><h3>Tenant support</h3><p>Reach your property manager, find marketing resources, or contact our Irvine office.</p><span class="door__go">Get support <i aria-hidden="true">→</i></span></a>
     </div>
-    <div class="hrow reveal"><h2>What we own, build &amp; operate</h2><a class="link" href="#capabilities">Our capabilities →</a></div>
+    <div class="hrow reveal"><h2>What we own, build &amp; operate</h2><a class="link" href="#portfolio">Browse the portfolio →</a></div>
     <ul class="amen reveal" id="homeSectors"></ul>
     <div class="hrow reveal"><h2>Featured properties</h2><a class="link" href="#portfolio">View all <span id="homeCount"></span> →</a></div>
     <div class="pgrid pgrid--3" id="homeProps"></div>
@@ -135,8 +135,7 @@
     <div class="firm">
       <div class="firm__copy reveal">
         <p class="lede">We bring a strong, innovative entrepreneurial mindset to generate a positive impact and long-term value for our investors, assets, and communities.</p>
-        <p>In operation for over 30 years, ValueRock brings a track record of over $30B in transactions across investment management, asset management, financing, development, leasing, and operations. With a unique set of skills and a strong balance sheet, the company has consistently excelled through the ups and downs of the market cycles of the past three decades.</p>
-        <p>Each member of the leadership team has, on average, more than 25 years of operating and investing experience in commercial real estate — developing actionable strategies that generate the highest potential returns while minimizing risk.</p>
+        <p>In operation for over 30 years, with a track record of over $30B in transactions across investment management, asset management, financing, development, leasing, and operations — excelling through the ups and downs of every market cycle of the past three decades.</p>
         <ul class="trio">
           <li><b>Capability nexus</b><span>A full suite of investment, development, and operating capabilities.</span></li>
           <li><b>Proven leadership</b><span>Averaging 25+ years of industry experience.</span></li>
@@ -151,27 +150,20 @@
 
     <div class="dna">
       <h3 class="sub reveal">The company's DNA</h3>
-      <div class="dna__list" id="dna">
-        <details class="dna__item reveal" name="dna" open>
-          <summary><span class="num">01</span><span class="dna__t">Entrepreneurial mindset</span><span class="plus" aria-hidden="true"></span></summary>
-          <p>Maintaining the mindset of a start-up when focusing on cost efficiency, optimization, and resiliency planning.</p>
-        </details>
-        <details class="dna__item reveal" name="dna">
-          <summary><span class="num">02</span><span class="dna__t">Investment management rigor</span><span class="plus" aria-hidden="true"></span></summary>
-          <p>A disciplined approach to optimize each asset and consistently achieve above-market returns.</p>
-        </details>
-        <details class="dna__item reveal" name="dna">
-          <summary><span class="num">03</span><span class="dna__t">Financial orientation</span><span class="plus" aria-hidden="true"></span></summary>
-          <p>Key expertise in property valuations and positioning to unlock optimal returns while acquiring or disposing of an asset.</p>
-        </details>
-        <details class="dna__item reveal" name="dna">
-          <summary><span class="num">04</span><span class="dna__t">Operational expertise</span><span class="plus" aria-hidden="true"></span></summary>
-          <p>A privately held commercial real estate company specialized in mixed-use properties in the Western U.S.</p>
-        </details>
-        <details class="dna__item reveal" name="dna">
-          <summary><span class="num">05</span><span class="dna__t">Re/Development expertise</span><span class="plus" aria-hidden="true"></span></summary>
-          <p>Entitlements, the ability to re-imagine properties, and identifying the best use for each asset to reduce risk.</p>
-        </details>
+      <ol class="dna__grid reveal">
+        <li><span class="num">01</span><b>Entrepreneurial mindset</b><p>The mindset of a start-up: cost efficiency, optimization, and resiliency planning.</p></li>
+        <li><span class="num">02</span><b>Investment rigor</b><p>A disciplined approach to optimize each asset and achieve above-market returns.</p></li>
+        <li><span class="num">03</span><b>Financial orientation</b><p>Expertise in valuations and positioning when acquiring or disposing of an asset.</p></li>
+        <li><span class="num">04</span><b>Operational expertise</b><p>Privately held, specialized in mixed-use properties in the Western U.S.</p></li>
+        <li><span class="num">05</span><b>Re/Development</b><p>Entitlements and re-imagining properties to find the best use for each asset.</p></li>
+      </ol>
+    </div>
+
+    <div class="rec" id="record">
+      <div class="rec__head reveal"><h3 class="sub">Track record</h3><p>Outperforming the market — through every cycle.</p></div>
+      <div class="cycle reveal">
+        <div class="cycle__rail" id="cycleRail" role="tablist" aria-label="Market cycles"></div>
+        <div class="cycle__panel" id="cyclePanel" role="tabpanel" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -188,25 +180,6 @@
     <div class="nexus reveal">
       <div class="nexus__viz" id="nexusViz" role="tablist" aria-label="Capabilities"></div>
       <div class="nexus__panel" id="nexusPanel" role="tabpanel" aria-live="polite"></div>
-    </div>
-    <div class="sectors reveal">
-      <span class="sectors__l">Sectors we build &amp; operate</span>
-      <ul class="amen" id="sectors"></ul>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────── TRACK RECORD ───────────── -->
-<section data-page="firm" class="sec" id="record">
-  <div class="wrap">
-    <header class="sec__head reveal">
-      <span class="sheet">A-03 <i></i> Track Record</span>
-      <h2>A history of outperforming the market — through every cycle.</h2>
-      <p class="lede">Performance driven by insight, discipline, focus, in-depth market research, and critical investment timing.</p>
-    </header>
-    <div class="cycle reveal">
-      <div class="cycle__rail" id="cycleRail" role="tablist" aria-label="Market cycles"></div>
-      <div class="cycle__panel" id="cyclePanel" role="tabpanel" aria-live="polite"></div>
     </div>
   </div>
 </section>

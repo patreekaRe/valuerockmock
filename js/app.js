@@ -23,7 +23,13 @@
   // ValueRock's own sector icons, cropped from their graphic (assets/img/property2.png): [name, x, y] of a 124px cell
   const SECTORS = [['Mixed-Use', 76, 8.5], ['Medical', 363.5, 8.5], ['Retail', 666.5, 8.5], ['Industrial', 950, 8.5], ['Multi-Family', 1268.5, 8.5],
     ['Tech Office', 76, 387], ['Hospitality', 363, 387], ['Build-to-Suit', 666.5, 387], ['Senior Living', 950.5, 387], ['Master Land Plan', 1263.5, 387]];
-  const sectorHTML = SECTORS.map(([n, x, y]) => `<li><i class="amen__ic" style="--x:${x};--y:${y}" aria-hidden="true"></i><span>${n}</span></li>`).join('');
+  const SECTOR_TYPES = { 'Mixed-Use': ['Mixed-Use'], Medical: ['Medical & Office'], Retail: ['Shopping Center', 'Single-Tenant Net Lease'] };
+  const sectorHTML = SECTORS.map(([n, x, y]) => {
+    const ic = `<i class="amen__ic" style="--x:${x};--y:${y}" aria-hidden="true"></i><span>${n}</span>`;
+    const c = SECTOR_TYPES[n] ? window.VR_PROPERTIES.filter(p => SECTOR_TYPES[n].includes(p.type)).length : 0;
+    return c ? `<li><button type="button" class="amen__b" data-sector="${n}" aria-label="${n} — view ${c} properties">${ic}<small>${c}<em> properties</em> →</small></button></li>`
+      : `<li><div class="amen__b">${ic}</div></li>`;
+  }).join('');
   const CYCLES = [
     ['2001', 'Dot-com downturn', 'Thriving in the aftermath', 'Insights, discipline, focus, in-depth market research, and critical investment timing allowed the company to thrive in the aftermath of the 2001 economic downturn.'],
     ['2008', 'Great Recession', 'Selling before the storm', 'ValueRock disposed of many of its assets before the 2008 Great Recession — then took advantage of market opportunities to excel in the years that followed.'],
@@ -173,7 +179,7 @@
     if (!reduced) new IntersectionObserver(([e]) => {
       if (e.isIntersecting && timer === undefined) timer = setInterval(() => show(cur + 1), 3800);
     }, { threshold: 0.5 }).observe(viz);
-    $('#sectors').innerHTML = sectorHTML; $('#homeSectors').innerHTML = sectorHTML;
+    $('#homeSectors').innerHTML = sectorHTML;
   })();
 
   /* ───────── market-cycle timeline ───────── */
@@ -199,7 +205,7 @@
 
   /* ───────── portfolio explorer ───────── */
   const pageSize = () => innerWidth < 720 ? 6 : 12;
-  const state = { q: '', type: 'All', st: null, sort: 'featured', view: 'grid', lim: pageSize() };
+  const state = { sector: null, q: '', type: 'All', st: null, sort: 'featured', view: 'grid', lim: pageSize() };
   const pmore = $('#pmore');
   const grid = $('#pgrid'), pcount = $('#pcount'), pclear = $('#pclear'), pempty = $('#pempty');
   const STATE_NAMES = { CA: 'California', HI: 'Hawaii', NV: 'Nevada', OR: 'Oregon', UT: 'Utah', WA: 'Washington', GA: 'Georgia', ID: 'Idaho', NH: 'New Hampshire', NY: 'New York', OH: 'Ohio', SC: 'South Carolina', TX: 'Texas', VA: 'Virginia', WV: 'West Virginia', WY: 'Wyoming' };
@@ -221,12 +227,12 @@
   const types = ['All', ...new Set(P.map(p => p.type))];
   const typeChips = $('#typeChips');
   typeChips.innerHTML = types.map(t => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t === 'All'}">${esc(t)} <small>${t === 'All' ? P.length : P.filter(p => p.type === t).length}</small></button>`).join('');
-  typeChips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { state.type = b.dataset.t; state.lim = pageSize(); render(); } });
+  typeChips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { state.sector = null; state.type = b.dataset.t; state.lim = pageSize(); render(); } });
 
   let list = P;
   const filtered = () => {
     const q = state.q.trim().toLowerCase();
-    let r = P.filter(p => (state.type === 'All' || p.type === state.type) && (!state.st || p.states.includes(state.st)) &&
+    let r = P.filter(p => (state.sector ? SECTOR_TYPES[state.sector].includes(p.type) : state.type === 'All' || p.type === state.type) && (!state.st || p.states.includes(state.st)) &&
       (!q || (p.name + ' ' + p.city + ' ' + p.address + ' ' + p.type + ' ' + p.highlights.join(' ')).toLowerCase().includes(q)));
     if (state.sort === 'size') r = [...r].sort((a, b) => (b.gla || 0) - (a.gla || 0));
     if (state.sort === 'az') r = [...r].sort((a, b) => a.name.localeCompare(b.name));
@@ -234,12 +240,12 @@
   };
   function render() {
     list = filtered();
-    $$('.chip', typeChips).forEach(c => c.setAttribute('aria-pressed', String(c.dataset.t === state.type)));
+    $$('.chip', typeChips).forEach(c => c.setAttribute('aria-pressed', String(!state.sector && c.dataset.t === state.type)));
     $$('.tile--on', tilemap).forEach(t => t.setAttribute('aria-pressed', String(t.dataset.st === state.st)));
     $('#mapHint').textContent = state.st ? `${STATE_NAMES[state.st]} · ${stCount[state.st]} listed` : 'Select a state to filter';
-    const active = state.q || state.type !== 'All' || state.st;
+    const active = state.q || state.type !== 'All' || state.st || state.sector;
     pclear.hidden = !active; pempty.hidden = list.length > 0;
-    pcount.textContent = `${list.length} of ${P.length} properties` + (state.st ? ` · ${STATE_NAMES[state.st]}` : '');
+    pcount.textContent = `${list.length} of ${P.length} properties` + (state.sector ? ` · ${state.sector}` : '') + (state.st ? ` · ${STATE_NAMES[state.st]}` : '');
     grid.classList.toggle('is-list', state.view === 'list');
     const rest = state.view === 'grid' ? list.length - state.lim : 0;
     pmore.hidden = rest <= 0; pmore.textContent = `Show ${Math.min(pageSize(), rest)} more · ${Math.max(rest, 0)} remaining`;
@@ -258,11 +264,16 @@
     cards.forEach((c, i) => { if (i < from) c.style.animation = 'none'; else c.style.setProperty('--i', i - from); });
     cards[from]?.focus({ preventScroll: true });
   });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-sector]'); if (!b) return;
+    state.sector = b.dataset.sector; state.type = 'All'; state.q = ''; state.st = null; $('#pq').value = ''; state.lim = pageSize(); render();
+    if (location.hash === '#explorer') route(); else location.hash = '#explorer';
+  });
   $('#psort').addEventListener('change', e => { state.sort = e.target.value; state.lim = pageSize(); render(); });
   const setView = v => { state.view = v; $('#viewGrid').setAttribute('aria-pressed', String(v === 'grid')); $('#viewList').setAttribute('aria-pressed', String(v === 'list')); render(); };
   $('#viewGrid').addEventListener('click', () => setView('grid'));
   $('#viewList').addEventListener('click', () => setView('list'));
-  pclear.addEventListener('click', () => { state.q = ''; state.type = 'All'; state.st = null; state.lim = pageSize(); $('#pq').value = ''; render(); });
+  pclear.addEventListener('click', () => { state.sector = null; state.q = ''; state.type = 'All'; state.st = null; state.lim = pageSize(); $('#pq').value = ''; render(); });
   grid.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openProp(b.dataset.id); });
   render();
 
