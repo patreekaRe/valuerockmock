@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValueRock website — redesign proposal</title>
+<meta name="robots" content="noindex">
+<script>try { var t = localStorage.getItem('vr-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  body { background: var(--bg); color: var(--ink); }
+  .pt { max-width: 980px; margin: 0 auto; padding: 0 var(--pad) 96px; }
+  .pt__top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--line-2); }
+  .pt__top svg { width: 124px; height: 45px; display: block; }
+  .pt__top span { font: 500 11.5px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: right; }
+  .pt h1 { margin-top: clamp(48px, 8vw, 96px); font: 300 clamp(38px, 6.4vw, 76px)/1.02 var(--serif); letter-spacing: -.03em; max-width: 14em; }
+  .pt h1 em { font-style: italic; color: var(--accent); }
+  .pt__lede { margin-top: 26px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; color: var(--muted); max-width: 56ch; }
+  .pt__cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .pt__shot { margin-top: clamp(40px, 6vw, 72px); border: 1px solid var(--line-2); box-shadow: var(--shadow); display: block; overflow: hidden; }
+  .pt__shot img { width: 100%; aspect-ratio: 16/8; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+  .pt__shot:hover img { transform: scale(1.03); }
+  .pt h2 { margin: clamp(64px, 9vw, 112px) 0 8px; font: 340 clamp(28px, 3.6vw, 42px)/1.1 var(--serif); letter-spacing: -.02em; }
+  .pt h2 + p { color: var(--muted); max-width: 60ch; margin-bottom: 28px; }
+  .pt h3 { font: 600 16px/1.35 var(--sans); }
+  .pt li p { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .issues { border-top: 1px solid var(--line-2); }
+  .issues li { display: grid; grid-template-columns: 56px 1fr; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .issues .num { padding-top: 3px; color: var(--accent); }
+  .issues code { font: 400 13.5px/1 var(--mono); background: var(--bg-alt); padding: 2px 6px; word-break: break-all; }
+  .gains { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-2); border-left: 1px solid var(--line); }
+  .gains li { padding: 24px 22px 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .steps { counter-reset: s; border-top: 1px solid var(--line-2); }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 56px 1fr; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.5; }
+  .steps li::before { content: "0" counter(s); font: 500 11.5px/2 var(--mono); letter-spacing: .1em; color: var(--muted); }
+  .pt__end { margin-top: clamp(64px, 9vw, 112px); padding: clamp(28px, 5vw, 56px); background: var(--surface); border: 1px solid var(--line-2); }
+  .pt__end p { font: 340 clamp(22px, 2.8vw, 32px)/1.25 var(--serif); letter-spacing: -.015em; max-width: 24em; }
+  .pt__fine { margin-top: 28px; font: 400 12px/1.6 var(--mono); color: var(--muted); }
+  @media (max-width: 720px) { .gains { grid-template-columns: 1fr; } .issues li, .steps li { grid-template-columns: 40px 1fr; } .pt__top span { font-size: 10px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="vr-logo" viewBox="0 0 325.423 118.124">
+    <g transform="matrix(1.33333 0 0 -1.33333 -365.469 467.22)">
+      <path class="lg-slate" d="M345.114 302.055l4.939 6.21 3.324.4 2.615 1.651 5.499 2.985 3.3 5.594s.658 0 2.64.747c1.979.746 3.079.746 5.058 3.171 1.98 2.425 3.52 6.527 3.52 6.527l2.42 1.119 1.979 4.849 5.939 3.917 5.719 11.19 8.797-.186 2.641-2.425 3.96-.373 6.157-2.797 6.82-8.953.441-4.29 2.42-.932 2.637.932 7.48-4.662 2.638-8.393 7.039-4.662 2.861-6.154s-.508-1.226.373-2.16c.878-.932.826-3.718.826-3.718z"/>
+      <path class="lg-snow" d="M400.643 303.79h15.619l-3.081 3.73 4.84-1.866 13.418-1.677-8.359 4.849-11.219 9.698-10.997 2.424-4.398-6.341 4.618-2.797z"/>
+      <path class="lg-snow" d="M394.266 348.363l5.498.187 2.642-2.052 9.018-2.798 6.819-7.833v-4.476l2.856-2.797-7.697 4.103-5.058 5.035.22-5.595 14.075-9.138 5.94-9.886-8.137 7.833-14.738 9.513-2.42 7.646-6.379 3.916v3.917z"/>
+      <g class="lg-red">
+        <path d="M276.146 284.67h-2.044v4.741h11.772v-4.741h-2.739l4.741-12.833 4.701 12.833h-2.698v4.741h11.281v-4.741h-2.125l-8.298-22.275h-6.253z"/>
+        <path d="M313.382 274.574l-2.902 8.217-2.534-8.217zm-15.899-7.438h2.084l8.011 22.275h6.294l8.87-22.275h2.125v-4.742h-11.28v4.742h2.533l-1.021 2.697h-8.665l-.9-2.697h2.576v-4.742h-10.627z"/>
+        <path d="M326.627 267.136h3.024v17.534h-2.942v4.741h12.752v-4.741h-2.943v-17.125h7.071v4.169h5.15v-9.319h-22.112z"/>
+        <path d="M352.052 284.67h-2.943v4.741h12.753v-4.741h-2.943v-11.73c0-2.616.817-5.314 5.191-5.314 4.373 0 5.395 2.698 5.395 5.682v11.362h-2.943v4.741h12.507v-4.741h-2.943v-11.362c0-6.95-3.433-11.486-11.975-11.486-8.298 0-12.099 4.292-12.099 11.118z"/>
+        <path d="M381.196 267.136h3.025v17.534h-3.025v4.741h21.582v-8.705h-5.151v3.556h-6.58v-5.682h7.725v-5.149h-7.725v-5.886h6.825v3.965h5.151v-9.115h-21.827z"/>
+      </g>
+      <g class="lg-slate">
+        <path d="M421.336 277.68c2.494 0 3.434 1.554 3.434 3.148 0 2.493-1.145 3.433-3.434 3.433h-3.556v-6.581zm-13.365-10.545h2.943v17.534h-2.943v4.741H421.5c7.479 0 10.136-3.35 10.136-7.683 0-4.047-2.289-6.213-4.782-7.399 1.063-.572 1.839-1.634 2.535-3.555.571-1.594.817-3.066 3.473-3.066h.328l-1.186-5.558a11.278 11.278 0 00-1.594-.122c-5.15 0-6.458 3.718-7.48 6.457-1.185 3.719-1.594 4.047-3.883 4.047h-1.267v-5.396h2.944v-4.741h-12.753z"/>
+        <path d="M454.731 276.005c0 5.886-2.33 8.298-6.173 8.298-3.964 0-6.294-2.575-6.294-8.379 0-5.886 2.371-8.421 6.213-8.421s6.254 2.535 6.254 8.502m-19.702-.04c0 8.378 4.741 14.019 13.57 14.019 8.338 0 13.366-5.028 13.366-13.693 0-8.378-4.741-14.469-13.61-14.469-8.788 0-13.326 5.968-13.326 14.143"/>
+        <path d="M489.475 270.12c-.776-4.7-4.291-8.297-11.484-8.297-9.483 0-13.449 6.213-13.449 14.306 0 8.705 4.701 13.856 13.489 13.856 7.03 0 11.118-3.269 11.118-8.094 0-.244-.041-.449-.041-.694l-6.744-1.512v.572c0 2.535-1.104 4.047-4.496 4.047-4.702 0-6.09-2.74-6.09-8.135 0-5.966 1.839-8.665 6.049-8.665 2.657 0 5.354 1.144 5.395 4.374z"/>
+        <path d="M491.848 267.136h2.942v17.534h-2.942v4.741h12.344v-4.741h-2.534v-5.353h1.92l4.865 5.353h-2.167v4.741h11.69v-4.741h-2.249l-6.784-7.561 6.457-9.973h2.78v-4.741h-7.847v.04l-.123-.04-6.662 10.75h-1.88v-6.009h2.942v-4.741h-12.752z"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
+<main class="pt">
+  <header class="pt__top"><svg aria-label="ValueRock"><use href="#vr-logo"/></svg><span>Website redesign proposal<br>Prepared for ValueRock Realty</span></header>
+
+  <h1>A clearer, faster ValueRock website — <em>already built.</em></h1>
+  <p class="pt__lede">This is a working redesign of valuerockrealty.com, made with AI from the content and photography already on your site. Nothing here is a mock-up: every page, property and filter works today.</p>
+  <div class="pt__cta">
+    <a class="btn" href="./">Open the new site <span aria-hidden="true">→</span></a>
+    <a class="btn btn--line" href="compare.html">Compare with the current site</a>
+  </div>
+  <a class="pt__shot" href="./#portfolio" aria-label="Open the portfolio in the new site"><img src="assets/img/hawaii-kai.jpg" alt=""></a>
+
+  <h2>What we found on the current site</h2>
+  <p>Small things, but each is visible to an investor, broker or tenant today.</p>
+  <ol class="issues">
+    <li><span class="num">01</span><div><h3>A news story links to the wrong article</h3><p>On the news page, “Read More” on The Ranch acquisition in Diamond Bar opens the Tustin Medical Arts article instead.</p></div></li>
+    <li><span class="num">02</span><div><h3>Spelling errors in published graphics</h3><p>The capabilities graphic reads “Asquisitions” and “Mangement”, and the sectors graphic reads “Build to Suite”. Because they are images, they cannot be searched or corrected quickly.</p></div></li>
+    <li><span class="num">03</span><div><h3>A sold property is still listed</h3><p>Sprouts in Folsom appears in the portfolio, while ValueRock’s own October 2022 release announces its sale for $11.3M.</p></div></li>
+    <li><span class="num">04</span><div><h3>Page addresses carry leftover template names</h3><p>Links such as <code>copy-of-mel-s-acqusition-pr-2</code> appear when a page is shared or found in search.</p></div></li>
+    <li><span class="num">05</span><div><h3>The portfolio is one long, unsorted list</h3><p>There is no way to search the properties, narrow them by type, or see them on a map.</p></div></li>
+  </ol>
+
+  <h2>What the redesign does</h2>
+  <p>The same content, organised around the three groups who use the site: investors, brokers and tenants.</p>
+  <ul class="gains">
+    <li><h3>Find a property in seconds</h3><p>Search by name, city or tenant, filter by type, or pick a pin on a live map of all 51 listed properties.</p></li>
+    <li><h3>One complete view per property</h3><p>Photos, address, size, parking, highlights and the leasing brochure in a single panel with its own shareable link.</p></li>
+    <li><h3>Built for the phone first</h3><p>Every page is laid out for a phone as carefully as for a desktop, in light or dark.</p></li>
+    <li><h3>Short pages by audience</h3><p>A three-screen home page routes each visitor to the firm, the portfolio or tenant support.</p></li>
+    <li><h3>Search across everything</h3><p>One search box covers properties, news and pages from anywhere on the site.</p></li>
+    <li><h3>Text, not pictures of text</h3><p>Capabilities, sectors and track record are real text: searchable, accessible and editable in minutes.</p></li>
+  </ul>
+
+  <h2>What it takes to launch</h2>
+  <p>The design and build are done. Going live needs four things from ValueRock.</p>
+  <ol class="steps">
+    <li>A review of the property data, including which listings are current and how each is categorised.</li>
+    <li>An inbox for the contact form, and a leasing contact for each property.</li>
+    <li>Sign-off on wording, photography and the brand details.</li>
+    <li>Pointing valuerockrealty.com at the new site.</li>
+  </ol>
+
+  <div class="pt__end">
+    <p>See it for yourself. It takes two minutes, and it works on the phone in your pocket.</p>
+    <div class="pt__cta"><a class="btn" href="./">Open the new site <span aria-hidden="true">→</span></a><a class="btn btn--line" href="./#portfolio">Go straight to the property map</a></div>
+  </div>
+  <p class="pt__fine">Design concept. Not affiliated with or published by ValueRock Realty; all content and photography are from valuerockrealty.com. Findings reflect the live site at the time of review.</p>
+</main>
+</body>
+</html>

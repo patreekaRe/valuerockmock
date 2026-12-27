@@ -207,19 +207,54 @@
   const pmore = $('#pmore');
   const grid = $('#pgrid'), pcount = $('#pcount'), pclear = $('#pclear'), pempty = $('#pempty');
   const STATE_NAMES = { CA: 'California', HI: 'Hawaii', NV: 'Nevada', OR: 'Oregon', UT: 'Utah', WA: 'Washington', GA: 'Georgia', ID: 'Idaho', NH: 'New Hampshire', NY: 'New York', OH: 'Ohio', SC: 'South Carolina', TX: 'Texas', VA: 'Virginia', WV: 'West Virginia', WY: 'Wyoming' };
-  const TILES = { AK: [0, 0], ME: [11, 0], WI: [6, 1], VT: [10, 1], NH: [11, 1], WA: [1, 2], ID: [2, 2], MT: [3, 2], ND: [4, 2], MN: [5, 2], IL: [6, 2], MI: [7, 2], NY: [9, 2], MA: [10, 2], OR: [1, 3], NV: [2, 3], WY: [3, 3], SD: [4, 3], IA: [5, 3], IN: [6, 3], OH: [7, 3], PA: [8, 3], NJ: [9, 3], CT: [10, 3], RI: [11, 3], CA: [1, 4], UT: [2, 4], CO: [3, 4], NE: [4, 4], MO: [5, 4], KY: [6, 4], WV: [7, 4], VA: [8, 4], MD: [9, 4], DE: [10, 4], AZ: [2, 5], NM: [3, 5], KS: [4, 5], AR: [5, 5], TN: [6, 5], NC: [7, 5], SC: [8, 5], OK: [4, 6], LA: [5, 6], MS: [6, 6], AL: [7, 6], GA: [8, 6], HI: [0, 7], TX: [4, 7], FL: [9, 7] };
   const stCount = {}; P.forEach(p => p.states.forEach(s => stCount[s] = (stCount[s] || 0) + 1));
+  const others = Object.keys(STATE_NAMES).filter(s => !stCount[s]).map(s => STATE_NAMES[s]);
+  $('#mapNote').textContent = others.length ? `Additional holdings in ${others.slice(0, -1).join(', ')} and ${others.at(-1)} are not individually listed.` : '';
 
-  const tilemap = $('#tilemap');
-  tilemap.innerHTML = Object.entries(TILES).map(([s, [c, r]]) => {
-    const pos = `style="grid-column:${c + 1};grid-row:${r + 1}"`;
-    if (stCount[s]) return `<button type="button" class="tile tile--on" ${pos} data-st="${s}" aria-pressed="false" title="${STATE_NAMES[s]} — ${stCount[s]} listed ${stCount[s] > 1 ? 'properties' : 'property'}">${s}<sup>${stCount[s]}</sup></button>`;
-    if (STATE_NAMES[s]) return `<span class="tile tile--hold" ${pos} title="${STATE_NAMES[s]} — additional holdings">${s}</span>`;
-    return `<span class="tile" ${pos} aria-hidden="true">${s}</span>`;
-  }).join('');
-  tilemap.addEventListener('click', e => {
-    const b = e.target.closest('.tile--on'); if (!b) return;
-    state.st = state.st === b.dataset.st ? null : b.dataset.st; state.lim = pageSize(); render();
+  /* property map — Leaflet, loaded the first time the Portfolio page is shown */
+  const GEO = window.VR_GEO || {}, pmap = $('#pmap'), mapJump = $('#mapJump');
+  const VIEWS = { ca: [[32.4, -124.6], [42.1, -114]], oc: [[33.4, -118.12], [33.96, -117.42]], hi: [[18.8, -160.4], [22.4, -154.6]] };
+  const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
+  let map = null, pins = [], mapLoad = null;
+  const setJump = v => $$('button', mapJump).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  const fitPins = animate => {
+    const on = pins.filter(m => map.hasLayer(m)); if (!on.length) return;
+    map.fitBounds(L.latLngBounds(on.map(m => m.getLatLng())), { padding: [36, 36], maxZoom: 13, animate });
+  };
+  function syncMap(fit) {
+    if (!map) return;
+    const ids = new Set(list.map(p => p.id));
+    pins.forEach(m => ids.has(m.pid) ? m.addTo(map) : m.remove());
+    if (fit) { map.closePopup(); fitPins(true); setJump(list.length === P.length ? 'all' : ''); }
+  }
+  function initMap() {
+    pmap.textContent = '';
+    const touch = matchMedia('(pointer: coarse)').matches;
+    map = L.map(pmap, { scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.25 });
+    map.attributionControl.setPrefix(false);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(map);
+    P.forEach(p => (GEO[p.id] || []).forEach(([lat, lng, approx]) => {
+      const m = L.circleMarker([lat, lng], { radius: 7, weight: 2, color: '#fff', fillColor: '#dd1a21', fillOpacity: 1, className: 'pin' });
+      m.pid = p.id;
+      m.bindPopup(`<button type="button" class="mpop" data-id="${p.id}"><img src="${p.images[0]}" alt="" loading="lazy"><b>${esc(p.name)}</b><span>${esc(p.city)}${p.gla ? ' · ' + fmt(p.gla) + ' SF' : ''}</span><span class="mono">${esc(p.type)}${approx ? ' · approx. location' : ''}</span><em>View details →</em></button>`, { maxWidth: 230, minWidth: 230, closeButton: false, autoPanPadding: [16, 16] });
+      m.bindTooltip(esc(p.name), { direction: 'top', offset: [0, -8] });
+      pins.push(m);
+    }));
+    pmap.addEventListener('click', e => { const b = e.target.closest('.mpop'); if (b) openProp(b.dataset.id); });
+    map.setView([37, -119], 5); syncMap(); fitPins(false);
+  }
+  function loadMap() {
+    if (mapLoad) return mapLoad;
+    mapLoad = new Promise((res, rej) => {
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = LEAFLET + '.css'; document.head.append(l);
+      const s = document.createElement('script'); s.src = LEAFLET + '.js'; s.onload = res; s.onerror = rej; document.head.append(s);
+    }).then(initMap).catch(() => { pmap.innerHTML = '<p class="pmap__load mono">The map could not load. Every property is listed below.</p>'; });
+    return mapLoad;
+  }
+  mapJump.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !map) return;
+    setJump(b.dataset.v); map.closePopup();
+    if (VIEWS[b.dataset.v]) map.flyToBounds(VIEWS[b.dataset.v], { duration: 0.9 }); else fitPins(true);
   });
 
   const types = ['All', ...new Set(P.map(p => p.type))];
@@ -239,11 +274,10 @@
   function render() {
     list = filtered();
     $$('.chip', typeChips).forEach(c => c.setAttribute('aria-pressed', String(!state.sector && c.dataset.t === state.type)));
-    $$('.tile--on', tilemap).forEach(t => t.setAttribute('aria-pressed', String(t.dataset.st === state.st)));
-    $('#mapHint').textContent = state.st ? `${STATE_NAMES[state.st]} · ${stCount[state.st]} listed` : 'Select a state to filter';
     const active = state.q || state.type !== 'All' || state.st || state.sector;
     pclear.hidden = !active; pempty.hidden = list.length > 0;
     pcount.textContent = `${list.length} of ${P.length} properties` + (state.sector ? ` · ${state.sector}` : '') + (state.st ? ` · ${STATE_NAMES[state.st]}` : '');
+    const key = list.map(p => p.id).sort().join(); if (key !== render.key) { syncMap(render.key !== undefined); render.key = key; }
     grid.classList.toggle('is-list', state.view === 'list');
     const rest = state.view === 'grid' ? list.length - state.lim : 0;
     pmore.hidden = rest <= 0; pmore.textContent = `Show ${Math.min(pageSize(), rest)} more · ${Math.max(rest, 0)} remaining`;
@@ -343,6 +377,7 @@
   const pages = $$('[data-page]'); let page = null, pageHash = '';
   function showPage(p, target) {
     const changed = p !== page; page = p; document.body.dataset.route = p;
+    if (p === 'portfolio') loadMap();
     pages.forEach(s => { s.hidden = s.dataset.page !== p; });
     links.forEach(a => { const t = $(a.getAttribute('href')); a.classList.toggle('is-active', p !== 'home' && !!t && t.dataset.page === p); });
     const first = pages.find(s => s.dataset.page === p);

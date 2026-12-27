@@ -44,7 +44,7 @@ window.VR_PROPERTIES = [
   "states": [
    "HI"
   ],
-  "address": "303 - 325 Mkaala Street, Hilo, HI 96720",
+  "address": "303 - 325 Makaala Street, Hilo, HI 96720",
   "type": "Shopping Center",
   "land": "17.5+",
   "gla": 231141,
@@ -1085,7 +1085,7 @@ window.VR_PROPERTIES = [
   "states": [
    "HI"
   ],
-  "address": "297 Pilkea Avenue, Kihei, HI 96753",
+  "address": "297 Piikea Avenue, Kihei, HI 96753",
   "type": "Single-Tenant Net Lease",
   "land": null,
   "gla": null,
@@ -1459,7 +1459,7 @@ window.VR_PROPERTIES = [
   "states": [
    "CA"
   ],
-  "address": "1670 Lincolin Blvd, Santa Monica, CA",
+  "address": "1670 Lincoln Blvd, Santa Monica, CA",
   "type": "Single-Tenant Net Lease",
   "land": null,
   "gla": null,

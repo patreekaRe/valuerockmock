@@ -202,9 +202,12 @@
 
     <div class="foot reveal">
       <div class="foot__map">
-        <div class="foot__head"><span class="mono">Footprint</span><span class="mono dim" id="mapHint">Select a state to filter</span></div>
-        <div class="tilemap" id="tilemap" aria-label="States where ValueRock holds property"></div>
-        <div class="legend"><span><i class="lg lg--on"></i>Listed properties</span><span><i class="lg lg--hold"></i>Additional holdings</span></div>
+        <div class="foot__head"><span class="mono">Property map</span>
+          <div class="mapjump" id="mapJump" role="group" aria-label="Jump to a region"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="ca" aria-pressed="false">California</button><button type="button" data-v="oc" aria-pressed="false">Orange County</button><button type="button" data-v="hi" aria-pressed="false">Hawaii</button></div>
+        </div>
+        <div class="pmap" id="pmap" aria-label="Map of ValueRock properties"><p class="pmap__load mono">Loading map…</p></div>
+        <div class="legend"><span><i class="lg lg--pin"></i>Listed property — select a pin for details</span><span class="pmap__touch">Use two fingers to move the map</span></div>
+        <p class="pmap__note" id="mapNote"></p>
       </div>
       <ul class="foot__notes">
         <li><span class="num">i</span>Leading privately held commercial property owner in Southern California</li>
@@ -446,6 +449,7 @@
 </dialog>
 
 <script src="js/properties.js"></script>
+<script src="js/geo.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
