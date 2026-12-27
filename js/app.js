@@ -26,9 +26,7 @@
   const SECTOR_TYPES = { 'Mixed-Use': ['Mixed-Use'], Medical: ['Medical & Office'], Retail: ['Shopping Center', 'Single-Tenant Net Lease'] };
   const sectorHTML = SECTORS.map(([n, x, y]) => {
     const ic = `<i class="amen__ic" style="--x:${x};--y:${y}" aria-hidden="true"></i><span>${n}</span>`;
-    const c = SECTOR_TYPES[n] ? window.VR_PROPERTIES.filter(p => SECTOR_TYPES[n].includes(p.type)).length : 0;
-    return c ? `<li><button type="button" class="amen__b" data-sector="${n}" aria-label="${n} — view ${c} properties">${ic}<small>${c}<em> properties</em> →</small></button></li>`
-      : `<li><div class="amen__b">${ic}</div></li>`;
+    return `<li><div class="amen__b">${ic}</div></li>`;
   }).join('');
   const CYCLES = [
     ['2001', 'Dot-com downturn', 'Thriving in the aftermath', 'Insights, discipline, focus, in-depth market research, and critical investment timing allowed the company to thrive in the aftermath of the 2001 economic downturn.'],
